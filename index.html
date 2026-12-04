@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Haekal Saputra — IT & Cyber Security Portfolio</title>
+    <!-- Font Outfit & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-surface: #111827;
+            --bg-card: #161f33;
+            --accent-cyan: #38bdf8;
+            --accent-indigo: #818cf8;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-subtle: rgba(148, 163, 184, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.08) 0%, transparent 40%);
+        }
+
+        /* ================= FLOATING PILL NAVBAR ================= */
+        .navbar-wrapper {
+            padding: 1.5rem 1rem;
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            padding: 0.5rem 0.75rem;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .brand-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            padding: 0.5rem 1rem;
+            border-right: 1px solid var(--border-subtle);
+            margin-right: 0.25rem;
+            cursor: pointer;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.6rem 1.15rem;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+            color: #090d16;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        /* ================= CONTAINER HALAMAN TERPISAH ================= */
+        main {
+            flex: 1;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 4rem 1.5rem;
+        }
+
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-header span {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .page-header h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-top: 0.3rem;
+        }
+
+        /* ================= BUTTONS ================= */
+        .btn-cyber {
+            background: var(--text-primary);
+            color: var(--bg-main);
+            border: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-cyber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(241, 245, 249, 0.2);
+        }
+
+        .btn-ghost {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.85rem 1.5rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* ================= HALAMAN 1: HOME (BENTO STYLE) ================= */
+        .home-bento {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .bento-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 2.3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: var(--accent-cyan);
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1.4rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .hero-title {
+            font-size: 3.1rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-bio {
+            color: var(--text-secondary);
+            font-size: 1.03rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        /* Kartu Foto Profil Modern */
+        .photo-bento {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(145deg, #161f33, #0f172a);
+        }
+
+        .squircle-photo {
+            width: 210px;
+            height: 210px;
+            border-radius: 36px;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+            margin-bottom: 1.2rem;
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .squircle-photo:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .squircle-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30px;
+            display: block;
+        }
+
+        .role-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--accent-cyan);
+            margin-top: 0.3rem;
+        }
+
+        .home-sub-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .mini-bento {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .mini-bento:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .mini-bento i {
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 14px;
+            border-radius: 14px;
+        }
+
+        /* ================= HALAMAN 2: TENTANG (ABOUT) ================= */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 1.2rem;
+            display: grid;
+            gap: 0.85rem;
+        }
+
+        .info-list li {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.95rem;
+        }
+
+        .info-list li span:first-child {
+            color: var(--text-secondary);
+        }
+
+        /* Progress Bar Keahlian */
+        .skill-bars {
+            margin-top: 1.2rem;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .skill-item-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-main);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+            border-radius: 999px;
+        }
+
+        .timeline-box {
+            margin-top: 1.2rem;
+            border-left: 2px solid var(--accent-indigo);
+            padding-left: 1.2rem;
+        }
+
+        .timeline-entry {
+            margin-bottom: 1.3rem;
+        }
+
+        .timeline-entry h4 {
+            font-size: 1.05rem;
+        }
+
+        .timeline-entry small {
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .timeline-entry p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ================= HALAMAN 3: PROYEK (PROJECTS SHOWCASE) ================= */
+        .filter-bar {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+
+        .project-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 1.4rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            background: var(--bg-card);
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+        /* ================= MODAL DETAIL PROYEK ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 24px;
+            max-width: 550px;
+            width: 100%;
+            padding: 2.2rem;
+            position: relative;
+            animation: pageFadeIn 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.3rem;
+            right: 1.3rem;
+            background: var(--bg-card);
+            border: none;
+            color: var(--text-primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* ================= HALAMAN 4: KONTAK (CONTACT) ================= */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            padding: 1.1rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 1rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease;
+        }
+
+        .contact-method:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .contact-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-left i {
+            font-size: 1.3rem;
+            color: var(--accent-cyan);
+            width: 36px;
+            text-align: center;
+        }
+
+        .copy-btn {
+            background: rgba(56, 189, 248, 0.12);
+            border: none;
+            color: var(--accent-cyan);
+            padding: 0.45rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            padding: 0.9rem 1rem;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        /* ================= TOAST NOTIFICATION ================= */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #10b981;
+            color: #052e16;
+            padding: 0.9rem 1.4rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.35s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* ================= PRINT CV MODE ================= */
+        @media print {
+            body { background: #fff; color: #000; }
+            .navbar-wrapper, footer, .btn-cyber, .btn-ghost { display: none !important; }
+            .page-view { display: block !important; margin-bottom: 2rem; }
+            .bento-card { border: 1px solid #ccc; background: #fff; color: #000; }
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 850px) {
+            .home-bento, .home-sub-grid, .about-layout, .contact-layout {
+                grid-template-columns: 1fr;
+            }
+            .brand-badge {
+                display: none;
+            }
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            .nav-btn {
+                padding: 0.5rem 0.85rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVIGASI KAPSUL (PINDAH HALAMAN) ================= -->
+    <div class="navbar-wrapper">
+        <nav>
+            <div class="brand-badge" onclick="switchPage('home')">&lt;Haekal/&gt;</div>
+            <button class="nav-btn active" data-target="home" onclick="switchPage('home')">
+                <i class="fas fa-home"></i> Home
+            </button>
+            <button class="nav-btn" data-target="about" onclick="switchPage('about')">
+                <i class="fas fa-user-astronaut"></i> Tentang
+            </button>
+            <button class="nav-btn" data-target="projects" onclick="switchPage('projects')">
+                <i class="fas fa-folder-open"></i> Proyek
+            </button>
+            <button class="nav-btn" data-target="contact" onclick="switchPage('contact')">
+                <i class="fas fa-paper-plane"></i> Kontak
+            </button>
+        </nav>
+    </div>
+
+    <main>
+        <!-- ==================== HALAMAN 1: HOME ==================== -->
+        <section id="page-home" class="page-view active">
+            <div class="home-bento">
+                <div class="bento-card">
+                    <div class="status-pill">
+                        <span class="status-dot"></span> Mahasiswa Teknik Informatika — UTM
+                    </div>
+                    <h1 class="hero-title">
+                        Halo, Saya <br>
+                        <span class="gradient-text">M. Haekal Saputra</span>
+                    </h1>
+                    <p class="hero-bio">
+                        Saya berfokus pada bidang <strong>Cyber Security</strong> dan pengembangan sistem berbasis web, didukung dengan pengalaman praktis sebagai teknisi perbaikan perangkat keras smartphone dan laptop.
+                    </p>
+                    <div class="action-group">
+                        <button class="btn-cyber" onclick="switchPage('projects')">
+                            Lihat Karya & Proyek <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-ghost" onclick="window.print()">
+                            <i class="fas fa-file-pdf"></i> Cetak / Simpan CV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bento-card photo-bento">
+                    <div class="squircle-photo">
+                        <!-- ⬇️ PASTIKAN FILE FOTO ADA DI FOLDER YANG SAMA DENGAN index.html ⬇️ -->
+                        <img src="kall.jpeg" alt="M. Haekal Saputra">
+                    </div>
+                    <h3>M. Haekal Saputra</h3>
+                    <span class="role-tag">Cyber Security & Web Dev</span>
+                </div>
+            </div>
+
+            <div class="home-sub-grid">
+                <div class="mini-bento">
+                    <i class="fas fa-shield-halved"></i>
+                    <div>
+                        <h4>Cyber Security</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">Keamanan Sistem & Jaringan</p>
+                    </div>
+                </div>
+                <div class="mini-bento">
+                    <i class="fas fa-code"></i>
+                    <div>
+                        <h4>Web Engineering</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">Frontend & E-Commerce</p>
+                    </div>
+                </div>
+                <div class="mini-bento">
+                    <i class="fas fa-screwdriver-wrench"></i>
+                    <div>
+                        <h4>Hardware Technician</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">Smartphone & Laptop Repair</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HALAMAN 2: TENTANG (ABOUT) ==================== -->
+        <section id="page-about" class="page-view">
+            <div class="page-header">
+                <div>
+                    <span>// PROFIL AKADEMIK & KEAHLIAN</span>
+                    <h2>Tentang Saya</h2>
+                </div>
+                <button class="btn-ghost" onclick="window.print()">
+                    <i class="fas fa-download"></i> Unduh Resume PDF
+                </button>
+            </div>
+
+            <div class="about-layout">
+                <div class="bento-card">
+                    <h3>Informasi Pribadi</h3>
+                    <ul class="info-list">
+                        <li><span>Nama Lengkap</span> <strong>M. Haekal Saputra</strong></li>
+                        <li><span>Program Studi</span> <strong>Teknik Informatika</strong></li>
+                        <li><span>Kampus</span> <strong>Universitas Teknologi Mataram</strong></li>
+                        <li><span>Minat Utama</span> <strong>Cyber Security & Web</strong></li>
+                        <li><span>Domisili</span> <strong>Gerung, Nusa Tenggara Barat</strong></li>
+                    </ul>
+
+                    <h3 style="margin-top: 2rem;">Tingkat Penguasaan Teknis</h3>
+                    <div class="skill-bars">
+                        <div>
+                            <div class="skill-item-top"><span>HTML, CSS & JavaScript</span><span>88%</span></div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 88%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="skill-item-top"><span>Hardware & OS Troubleshooting</span><span>92%</span></div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 92%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="skill-item-top"><span>Cyber Security & Network Fundamentals</span><span>80%</span></div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="skill-item-top"><span>Database & PHP / XAMPP</span><span>82%</span></div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 82%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-card">
+                    <h3>Riwayat Pendidikan & Pengalaman</h3>
+                    <div class="timeline-box">
+                        <div class="timeline-entry">
+                            <small>2025 — SEKARANG</small>
+                            <h4>S1 Teknik Informatika — Universitas Teknologi Mataram</h4>
+                            <p>Mendalami keamanan siber, organisasi & arsitektur komputer, sistem operasi real-time, serta statistika terapan.</p>
+                        </div>
+                        <div class="timeline-entry">
+                            <small>PENGALAMAN TEKNIS</small>
+                            <h4>Teknisi Perbaikan Smartphone & Laptop</h4>
+                            <p>Berpengalaman menangani diagnosa kerusakan komponen hardware, penggantian sparepart, instalasi sistem operasi, dan pemulihan software.</p>
+                        </div>
+                        <div class="timeline-entry">
+                            <small>SERTIFIKASI & PELATIHAN</small>
+                            <h4>IBM SkillsBuild & Dicoding Indonesia</h4>
+                            <p>Menyelesaikan modul pembelajaran Artificial Intelligence, Generative AI Ethics, serta dasar-dasar pemrograman web.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HALAMAN 3: PROYEK (PROJECTS) ==================== -->
+        <section id="page-projects" class="page-view">
+            <div class="page-header">
+                <div>
+                    <span>// PORTOFOLIO KARYA</span>
+                    <h2>Proyek & Studi Kasus</h2>
+                </div>
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterProjects('all', this)">Semua</button>
+                    <button class="filter-btn" onclick="filterProjects('web', this)">Web Dev</button>
+                    <button class="filter-btn" onclick="filterProjects('system', this)">Sistem & Algoritma</button>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Proyek 1 -->
+                <div class="project-card" data-category="web">
+                    <div>
+                        <span class="project-badge">E-Commerce Web</span>
+                        <h3>Kall Store — Apple Reseller UI</h3>
+                        <p>Website storefront e-commerce modern yang terinspirasi dari iBox, dilengkapi fitur pencarian langsung, kategori produk, slider interaktif, dan keranjang belanja.</p>
+                        <div class="tech-stack">
+                            <span class="tech-pill">HTML5</span>
+                            <span class="tech-pill">CSS3</span>
+                            <span class="tech-pill">JavaScript</span>
+                        </div>
+                    </div>
+                    <button class="btn-ghost" style="width: 100%; justify-content: center;" onclick="openModal('Kall Store — E-Commerce Storefront', 'Merancang dan membangun antarmuka toko online elektronik dengan navigasi kategori (iPhone, MacBook, iPad, iWatch), fitur live search, dan simulasi keranjang belanja dinamis menggunakan JavaScript murni.')">
+                        Detail Proyek <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="project-card" data-category="system">
+                    <div>
+                        <span class="project-badge">Algoritma & Struktur Data</span>
+                        <h3>Sistem Antrean & Inventaris Servis</h3>
+                        <p>Program manajemen antrean perbaikan perangkat dan stok suku cadang dengan fitur pengurutan abjad otomatis (Bubble Sort) dan penghapusan data.</p>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Algoritma</span>
+                            <span class="tech-pill">Bubble Sort</span>
+                            <span class="tech-pill">CLI App</span>
+                        </div>
+                    </div>
+                    <button class="btn-ghost" style="width: 100%; justify-content: center;" onclick="openModal('Sistem Antrean & Inventaris Servis', 'Aplikasi berbasis konsol untuk mencatat daftar pelanggan servis laptop/HP, mengelola ketersediaan komponen, serta mengurutkan data antrean secara alfabetis menggunakan algoritma Bubble Sort.')">
+                        Detail Proyek <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <!-- Proyek 3 -->
+                <div class="project-card" data-category="web">
+                    <div>
+                        <span class="project-badge">CMS & Hosting</span>
+                        <h3>Prototipe Toko Online WooCommerce</h3>
+                        <p>Implementasi toko online berbasis WordPress & WooCommerce lengkap dengan integrasi ongkos kirim lokal, manajemen atribut produk, dan halaman profil perusahaan.</p>
+                        <div class="tech-stack">
+                            <span class="tech-pill">WordPress</span>
+                            <span class="tech-pill">WooCommerce</span>
+                            <span class="tech-pill">XAMPP</span>
+                        </div>
+                    </div>
+                    <button class="btn-ghost" style="width: 100%; justify-content: center;" onclick="openModal('Prototipe Toko Online WooCommerce', 'Membangun prototipe e-commerce fungsional dari tahap server lokal XAMPP hingga deployment domain aktif, termasuk konfigurasi plugin pengiriman dan katalog varian produk.')">
+                        Detail Proyek <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HALAMAN 4: KONTAK (CONTACT) ==================== -->
+        <section id="page-contact" class="page-view">
+            <div class="page-header">
+                <div>
+                    <span>// TERHUBUNG LANGSUNG</span>
+                    <h2>Kontak Saya</h2>
+                </div>
+            </div>
+
+            <div class="contact-layout">
+                <div class="bento-card">
+                    <h3 style="margin-bottom: 0.6rem;">Saluran Komunikasi</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.5rem;">
+                        Klik tombol salin untuk menyalin alamat email secara cepat atau hubungi melalui media sosial berikut.
+                    </p>
+
+                    <div class="contact-method">
+                        <div class="contact-left">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <small style="color: var(--text-secondary);">Email</small>
+                                <div id="emailText">haekal.saputra@gmail.com</div>
+                            </div>
+                        </div>
+                        <button class="copy-btn" onclick="copyEmail()">Salin</button>
+                    </div>
+
+                    <a href="https://github.com" target="_blank" class="contact-method">
+                        <div class="contact-left">
+                            <i class="fab fa-github"></i>
+                            <div>
+                                <small style="color: var(--text-secondary);">GitHub</small>
+                                <div>github.com/haekalsaputra</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.85rem; color: var(--text-secondary);"></i>
+                    </a>
+
+                    <a href="https://instagram.com" target="_blank" class="contact-method">
+                        <div class="contact-left">
+                            <i class="fab fa-instagram"></i>
+                            <div>
+                                <small style="color: var(--text-secondary);">Instagram</small>
+                                <div>@_haeka1</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.85rem; color: var(--text-secondary);"></i>
+                    </a>
+                </div>
+
+                <div class="bento-card">
+                    <h3 style="margin-bottom: 1.2rem;">Kirim Pesan Langsung</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Alamat Email</label>
+                            <input type="email" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pesan</label>
+                            <textarea rows="4" placeholder="Tuliskan pesan atau keperluan Anda..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-cyber" style="width: 100%; justify-content: center;">
+                            Kirim Pesan <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DETAIL PROYEK -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <span style="font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan); font-size: 0.8rem;">// DETAIL STUDI KASUS</span>
+            <h3 id="modalTitle" style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0;">Judul Proyek</h3>
+            <p id="modalDesc" style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">Deskripsi proyek.</p>
+            <button class="btn-cyber" onclick="closeModal()">Tutup Detail</button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toastBox">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <footer>
+        &copy; 2026 M. Haekal Saputra — Portofolio Teknik Informatika.
+    </footer>
+
+    <script>
+        // 1. Pindah Halaman Terpisah
+        function switchPage(pageName) {
+            document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById('page-' + pageName);
+            if (targetPage) targetPage.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-target') === pageName) btn.classList.add('active');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Filter Kategori Proyek
+        function filterProjects(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Modal Detail Proyek
+        function openModal(title, desc) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('projectModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('open');
+        }
+
+        // 4. Notifikasi Toast Modern (Pengganti Alert Biasa)
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        // 5. Salin Email Cepat
+        function copyEmail() {
+            const email = document.getElementById('emailText').textContent;
+            navigator.clipboard.writeText(email);
+            showToast('Email berhasil disalin ke clipboard!');
+        }
+
+        // 6. Submit Form Kontak
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Pesan terkirim! Terima kasih telah menghubungi.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
